@@ -119,7 +119,7 @@ Docker is an open-source project launched in early 2013, originally as an intern
 
 Docker operates at the OS level, using the host's operating system directly, making it faster and more lightweight than traditional virtualization, which operates at the hardware level. Users can operate Docker containers as easily as running lightweight virtual machines.
 
-![Architectural comparison diagram showing traditional VM structure versus Docker container structure. VMs stack Guest OS and bins/libs for each app, while Docker containers share the host OS and Docker Engine, resulting in a more efficient architecture](./VM_vs_Docker.png "This is a image which shows the difference between VM and Docker.")
+![Architectural comparison diagram showing traditional VM structure versus Docker container structure. VMs stack Guest OS and bins/libs for each app, while Docker containers share the host OS and Docker Engine, resulting in a more efficient architecture](./VM_vs_Docker.png)
 
 
 # Why Use Docker?
@@ -1594,7 +1594,7 @@ This design allows:
 In essence, Docker creates a virtual shared network connecting the host and all containers seamlessly.
 
 
-![Side-by-side architectural diagram comparing virtualization approaches. Left side shows traditional VM architecture with multiple full Guest OS stacks and isolated bins/libs for each application. Right side demonstrates Docker container architecture where multiple applications share a single host OS and Docker Engine layer, demonstrating improved resource efficiency and reduced overhead](./Container_On_Docker.png "Comparative architecture diagram illustrating efficiency gains of Docker containers versus traditional VMs")
+![Docker networking architecture diagram showing three containers connected to the docker0 bridge on a host OS. Each container has an eth0 interface linked to the docker0 bridge via virtual ethernet pairs (vethXX, vethYY, vethZZ). The docker0 bridge is assigned IP address 172.17.42.1/16, illustrating how Docker creates isolated network namespaces for containers while enabling communication through the shared virtual bridge on the host system.](./Container_On_Docker.png )
 
 
 ### Network Basics
@@ -2192,7 +2192,7 @@ Here, each container is assigned an internal IP address (e.g., `172.17.x.x`) wit
 
 Host A and Host B both have network interface 1 (em1) connected to the same physical switch on VLAN 101. By bridging Docker’s virtual network interfaces to this VLAN, Bridge 1 (on Host A) and Bridge 3 (on Host B) share the same physical network. As a result, Container 1, Container 3, and Container 4—connected through these bridges—can communicate directly with each other and with other physical machines in the same VLAN.
 
-![Network topology diagram showing two physical hosts labeled Host A and Host B connected via network interface em1 to a shared VLAN 101. Each host contains Docker containers linked through virtual bridges. Host A shows Bridge 1 connecting Container 1 to the network, while Host B shows Bridge 3 connecting Containers 3 and 4. The diagram emphasizes how containers on different hosts can communicate through the shared physical network infrastructure](./topology.png "Detailed network topology showing container connectivity across multiple physical hosts")
+![Network topology diagram showing two physical hosts labeled Host A and Host B connected via network interface em1 to a shared VLAN 101. Each host contains Docker containers linked through virtual bridges. Host A shows Bridge 1 connecting Container 1 to the network, while Host B shows Bridge 3 connecting Containers 3 and 4. The diagram emphasizes how containers on different hosts can communicate through the shared physical network infrastructure](./topology.png)
 
 ### Ubuntu Example: Multi-Host Container Networking
 
@@ -2276,7 +2276,7 @@ This means the container is now directly exposed to the same network as the host
 
 For most companies, building a complete PaaS platform is unnecessary and resource-intensive, while using Docker only as a personal sandbox can be too limited. A practical and efficient approach is to use Docker to standardize the development, testing, and production environments.
 
-![A side-by-side architectural comparison of virtualization methods. On the left, traditional virtual machine architecture is depicted, showcasing multiple full guest operating systems, each with isolated binaries and libraries for applications. On the right, Docker container architecture is illustrated, where multiple applications operate on a single host operating system and share the Docker Engine layer. This diagram highlights the improved resource efficiency and reduced overhead associated with Docker containers compared to traditional virtual machines. The tone of the image conveys a sense of innovation and efficiency in modern computing practices.](./StandardizeWorkflow.png "Comparative architecture diagram illustrating efficiency gains of Docker containers versus traditional VMs")
+![Docker architecture diagram showing the client-server model with Chinese labels. On the left, Docker clients (開發者PC and 測試者) connect to the Docker daemon (私有 Docker 倉庫) which manages container operations including opening/closing/building containers (開啟/關閉/建置容器). The daemon communicates with both development containers (開發者們使用) and testing containers (測試者們使用), with data persisting in a database (數據存儲). The diagram illustrates the complete workflow from code development through container deployment in a collaborative environment.](./StandardizeWorkflow.png)
 
 
 ### Resource Efficiency
@@ -2683,7 +2683,7 @@ Together, these technologies form the foundation of Docker containers, deliverin
 
 Docker uses a client-server (C/S) model. The Docker daemon acts as the server, handling requests from the Docker client such as creating, running, and distributing containers.
 
-![Side-by-side architectural diagram comparing Docker client-server communication with traditional virtualization. On the left, multiple guest operating systems each require dedicated CPU, memory and storage resources through a hypervisor layer. On the right, Docker containers communicate through a single Docker daemon that efficiently shares host OS resources. Key elements show Docker client CLI tools interacting with the daemon via socket or REST API. The diagram emphasizes streamlined resource management and improved communication efficiency in the Docker architecture, with a modern, technical aesthetic that suggests enterprise-level reliability.](./Docker_Architecture.png "Comparative architecture diagram showing Docker client-server model versus traditional virtualization")
+![Docker client-server architecture diagram showing the Docker Client on the left (with commands like docker pull, docker run, docker...) communicating bidirectionally with the Host system on the right. The Host contains the Docker Daemon at the top and multiple containers (Container 1, Container 2, Container 3, and more) stacked below it. The Host also connects to the Docker Index (registry) at the bottom, illustrating the complete Docker ecosystem from client commands to container management and image retrieval.](./Docker_Architecture.png)
 
 
 Client and daemon can run on the same host or communicate remotely via socket or RESTful API.
